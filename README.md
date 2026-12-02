@@ -38,6 +38,7 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake-dark.svg" alt="Snake animation" />
 </div>
+
 ###
 
 <div data-importer="socials" align="left">
