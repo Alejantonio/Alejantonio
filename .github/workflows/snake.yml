@@ -23,8 +23,34 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg
-          color_snake: purple
-          color_dots: '#161b22,#0e4429,#006d32,#26a641,#39d353'
+
+      - name: Customize dark snake colors
+        run: |
+          python3 - << 'EOF'
+          from pathlib import Path
+
+          path = Path("dist/github-contribution-grid-snake-dark.svg")
+          if path.exists():
+              svg = path.read_text(encoding="utf-8")
+
+              # Reemplaza colores claros típicos de celdas vacías/bajas por tonos oscuros/verdes
+              replacements = {
+                  "#ebedf0": "#161b22",
+                  "#ffffff": "#161b22",
+                  "#fff": "#161b22",
+                  "white": "#161b22",
+                  "#9be9a8": "#0e4429",
+                  "#40c463": "#006d32",
+                  "#30a14e": "#26a641",
+                  "#216e39": "#39d353",
+              }
+
+              for old, new in replacements.items():
+                  svg = svg.replace(old, new)
+                  svg = svg.replace(old.upper(), new)
+
+              path.write_text(svg, encoding="utf-8")
+          EOF
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
