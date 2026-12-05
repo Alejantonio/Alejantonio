@@ -104,10 +104,20 @@
 ---
 <br clear="both">
 
-<div data-importer="stats" align="center">
-  <img src="https://streak-stats.demolab.com?user=alejantonio&locale=en&mode=daily&theme=dracula&hide_border=false&border_radius=5&order=3" height="150" alt="streak graph"  />
-  <img src="https://raw.githubusercontent.com/alejantonio/alejantonio/trophy-output/trophy.svg?theme=dracula&column=-1&row=1&margin-w=8&margin-h=8&no-bg=false&no-frame=false&order=4" height="150" alt="trophy graph"  />
+### 📊 GitHub Stats & Trophies
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=alejantonio&locale=en&mode=daily&theme=dracula&hide_border=false&border_radius=5" height="160" alt="streak graph" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=alejantonio&theme=dracula" height="160" alt="stats graph" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=alejantonio&theme=dracula" height="160" alt="languages graph" />
 </div>
+
+<br>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/alejantonio/alejantonio/trophy-output/trophy.svg" alt="trophy graph" />
+</div>
+
 ---
 ### 🐍 Contribution Snake
 
