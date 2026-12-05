@@ -16,10 +16,92 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Fetch trophy.svg
+      - name: Generate trophy.svg
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
         run: |
           mkdir -p dist
-          curl -fSL "https://github-profile-trophy.vercel.app/?username=${{ github.repository_owner }}&theme=dracula&column=-1&row=1&margin-w=8&margin-h=8&no-bg=false&no-frame=false" -o dist/trophy.svg
+          python3 - << 'EOF'
+          import json, os, urllib.request
+
+          user = os.environ["GH_USER"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "trophy-generator"
+          }
+
+          def gh_get(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          u_data = gh_get(f"https://api.github.com/users/{user}")
+          repos = gh_get(f"https://api.github.com/users/{user}/repos?per_page=100&type=owner")
+          stars = sum(r.get("stargazers_count", 0) for r in repos)
+          followers = u_data.get("followers", 0)
+          public_repos = u_data.get("public_repos", len(repos))
+
+          # Conteo aproximado de commits públicos en repos propios
+          commits = 0
+          for r in repos[:20]:
+              if r.get("size", 0) > 0:
+                  try:
+                      c_list = gh_get(f"https://api.github.com/repos/{user}/{r['name']}/commits?per_page=100")
+                      commits += len(c_list)
+                  except Exception:
+                      pass
+
+          def rank(val, thresholds):
+              if val >= thresholds[3]:
+                  return ("S", "#ff79c6", "Master")
+              if val >= thresholds[2]:
+                  return ("A", "#50fa7b", "Advanced")
+              if val >= thresholds[1]:
+                  return ("B", "#8be9fd", "Intermediate")
+              if val >= thresholds[0]:
+                  return ("C", "#bd93f9", "Beginner")
+              return ("?", "#6272a4", "Unknown")
+
+          trophies = [
+              ("Experience", f"{public_repos + commits // 5}pt", *rank(public_repos + commits // 5, [2, 6, 15, 30])),
+              ("Commits", f"{commits}pt", *rank(commits, [5, 20, 60, 150])),
+              ("Followers", f"{followers}pt", *rank(followers, [1, 5, 20, 50])),
+              ("Repositories", f"{public_repos}pt", *rank(public_repos, [1, 5, 12, 25])),
+              ("Stars", f"{stars}pt", *rank(stars, [1, 5, 15, 50])),
+          ]
+
+          card_w = 138
+          card_h = 112
+          gap = 10
+          pad = 12
+          total_w = pad * 2 + len(trophies) * card_w + (len(trophies) - 1) * gap
+          total_h = pad * 2 + card_h
+
+          parts = [
+              f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}" viewBox="0 0 {total_w} {total_h}">',
+              f'<rect width="{total_w}" height="{total_h}" rx="8" fill="#282a36" stroke="#44475a" stroke-width="1.5"/>'
+          ]
+
+          for i, (title, pts, grade, color, label) in enumerate(trophies):
+              x = pad + i * (card_w + gap)
+              y = pad
+              cx = x + card_w / 2
+              parts.append(f'<g>')
+              parts.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="6" fill="#21222c" stroke="#44475a" stroke-width="1"/>')
+              parts.append(f'<text x="{cx}" y="{y + 20}" text-anchor="middle" fill="#ff79c6" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold">{title}</text>')
+              parts.append(f'<circle cx="{cx}" cy="{y + 52}" r="18" fill="none" stroke="{color}" stroke-width="2.5"/>')
+              parts.append(f'<text x="{cx}" y="{y + 57}" text-anchor="middle" fill="{color}" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold">{grade}</text>')
+              parts.append(f'<text x="{cx}" y="{y + 84}" text-anchor="middle" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">{label}</text>')
+              parts.append(f'<text x="{cx}" y="{y + 100}" text-anchor="middle" fill="#bd93f9" font-family="Segoe UI, Arial, sans-serif" font-size="10">{pts}</text>')
+              parts.append(f'</g>')
+
+          parts.append('</svg>')
+          with open("dist/trophy.svg", "w", encoding="utf-8") as f:
+              f.write("\n".join(parts))
+          EOF
 
       - name: Push trophy.svg to output branch
         uses: crazy-max/ghaction-github-pages@v4
