@@ -1,8 +1,8 @@
 <h1 align="center">Hi 👋, I'm Alejandro Antonio</h1>
-<h3 align="center">💻 Full-Stack Developer & ⚙️ Automation Specialist</h3>
+<h3 align="center">💻 Full-Stack Web Developer & ⚙️ Automation Specialist</h3>
 
 <p align="center">
-  <em>✨ Building scalable management systems and automated data pipelines through AI-augmented engineering.</em><br>
+  <em>✨ Building scalable web management systems and automated data pipelines through AI-augmented engineering.</em><br>
   <em>✨ Construyendo sistemas de gestión web escalables y flujos automatizados de datos mediante ingeniería asistida por IA.</em>
 </p>
 
