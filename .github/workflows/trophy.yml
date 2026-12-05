@@ -1,7 +1,7 @@
 name: Generate trophy card
 
 on:
-  schedule: # execute every 12 hours
+  schedule:
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
@@ -16,22 +16,12 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: generate trophy.svg
-        uses: Erik-Donath/github-profile-trophy@feature/generate-svg
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          username: ${{ github.repository_owner }}
-          file: dist/trophy.svg
-          gh_token: ${{ secrets.GITHUB_TOKEN }}
-          theme: dracula
-          max-rows: 1
-          margin-width: 8
-          margin-height: 8
-          no-background: false
-          no-frame: false
+      - name: Fetch trophy.svg
+        run: |
+          mkdir -p dist
+          curl -fSL "https://github-profile-trophy.vercel.app/?username=${{ github.repository_owner }}&theme=dracula&column=-1&row=1&margin-w=8&margin-h=8&no-bg=false&no-frame=false" -o dist/trophy.svg
 
-      - name: push trophy.svg to the output branch
+      - name: Push trophy.svg to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: trophy-output
