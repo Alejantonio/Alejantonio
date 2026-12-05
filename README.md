@@ -8,6 +8,11 @@
 
 ---
 
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:282a36,50:44475a,100:bd93f9&height=180&section=header&text=Alejandro%20Antonio&fontSize=42&fontColor=f8f8f2&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Developer%20%7C%20Python%20Automation%20Specialist&descAlignY=58&descSize=16" width="100%" alt="banner" />
+</div>
+
+---
 ### 🇬🇧 About Me
 👋 I am a software developer focused on building custom **management platforms** 🌐 and **Python automation solutions** ⚡ that streamline business operations and eliminate manual bottlenecks.
 
