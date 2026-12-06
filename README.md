@@ -1,5 +1,4 @@
 <h1 align="center">Hi 👋, I'm Alejandro Antonio</h1>
-<h3 align="center">💻 Full-Stack Developer & ⚙️ Automation Specialist</h3>
 
 ---
 
