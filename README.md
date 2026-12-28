@@ -29,8 +29,8 @@
 ### 📊 GitHub Stats
 
 <div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=alejantonio&theme=dracula" height="160" alt="stats graph" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=alejantonio&theme=dracula" height="160" alt="languages graph" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=alejantonio&theme=dracula&v=20261228" height="160" alt="stats graph" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=alejantonio&theme=dracula&v=20261228" height="160" alt="languages graph" />
 </div>
 
 ---
@@ -114,7 +114,7 @@
 <br>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/alejantonio/alejantonio/trophy-output/trophy.svg" alt="github trophies" />
+  <img src="https://raw.githubusercontent.com/alejantonio/alejantonio/trophy-output/trophy.svg?v=20261228" alt="github trophies" />
 </div>
 
 ---
@@ -123,9 +123,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake.svg">
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake-dark.svg?v=20261228">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake.svg?v=20261228">
+    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/alejantonio/alejantonio/output/github-contribution-grid-snake-dark.svg?v=20261228">
   </picture>
 </div>
 
